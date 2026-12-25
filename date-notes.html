@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Date Notes</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='10' width='48' height='48' rx='6' fill='%23ffe58a' stroke='%2322303a' stroke-width='3'/%3E%3Cpath d='M8 16a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v8H8z' fill='%232f6f8f'/%3E%3Ccircle cx='21' cy='10' r='3.5' fill='%23e9eef2' stroke='%2322303a' stroke-width='2'/%3E%3Ccircle cx='43' cy='10' r='3.5' fill='%23e9eef2' stroke='%2322303a' stroke-width='2'/%3E%3Cpath d='M42 58l14-14H46a4 4 0 0 0-4 4z' fill='%23e5c558'/%3E%3Cpath d='M18 35h28M18 44h18' stroke='%232b2b2b' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9eef2;--ink:#22303a;--muted:#64747f;--card:#fff;--line:#d3dce3;--accent:#2f6f8f;
@@ -16,6 +17,10 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;min-height:100vh}
 .wrap{max-width:960px;margin:0 auto;padding:28px 18px 60px}
 header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:44px;height:44px;flex-shrink:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+.brand-lock{display:flex;align-items:center;gap:10px}
+.brand-lock .brand-logo{width:36px;height:36px}
 h1{font:700 2.4rem/1 Caveat,cursive;margin:0}
 .sub{color:var(--muted);margin:2px 0 0;font-size:.95rem}
 .add{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);padding:6px;border-radius:14px}
@@ -151,6 +156,8 @@ display:flex;flex-direction:column;box-shadow:0 8px 14px -8px rgba(0,0,0,.35);tr
  body{overflow-x:hidden}
  .wrap{padding:16px 14px 48px}
  header{gap:12px;margin-bottom:16px}
+ .brand{gap:10px}
+ .brand-logo{width:38px;height:38px}
  h1{font-size:2.05rem}
  .sub{font-size:.88rem}
  .add{width:100%;justify-content:space-between;padding:5px 6px}
@@ -206,7 +213,17 @@ display:flex;flex-direction:column;box-shadow:0 8px 14px -8px rgba(0,0,0,.35);tr
 <body>
 <div id="lock">
  <div class="lc">
-  <h2 id="ltitle"></h2>
+  <div class="brand-lock">
+   <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="8" y="10" width="48" height="48" rx="6" fill="#ffe58a" stroke="#22303a" stroke-width="3"/>
+    <path d="M8 16a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v8H8z" fill="#2f6f8f"/>
+    <circle cx="21" cy="10" r="3.5" fill="#e9eef2" stroke="#22303a" stroke-width="2"/>
+    <circle cx="43" cy="10" r="3.5" fill="#e9eef2" stroke="#22303a" stroke-width="2"/>
+    <path d="M42 58l14-14H46a4 4 0 0 0-4 4z" fill="#e5c558"/>
+    <path d="M18 35h28M18 44h18" stroke="#2b2b2b" stroke-width="3.5" stroke-linecap="round"/>
+   </svg>
+   <h2 id="ltitle"></h2>
+  </div>
   <p id="lhint"></p>
   <input type="password" id="pw" placeholder="Password" autocomplete="off" aria-label="Password">
   <input type="password" id="pw2" placeholder="Repeat password" autocomplete="off" aria-label="Repeat password">
@@ -220,7 +237,17 @@ display:flex;flex-direction:column;box-shadow:0 8px 14px -8px rgba(0,0,0,.35);tr
 <div class="wrap" id="app" hidden>
  <section class="page open" id="home">
   <header>
-   <div><h1>Date Notes</h1><p class="sub">Stick a date on the board. Click it to write.</p></div>
+   <div class="brand">
+    <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+     <rect x="8" y="10" width="48" height="48" rx="6" fill="#ffe58a" stroke="#22303a" stroke-width="3"/>
+     <path d="M8 16a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v8H8z" fill="#2f6f8f"/>
+     <circle cx="21" cy="10" r="3.5" fill="#e9eef2" stroke="#22303a" stroke-width="2"/>
+     <circle cx="43" cy="10" r="3.5" fill="#e9eef2" stroke="#22303a" stroke-width="2"/>
+     <path d="M42 58l14-14H46a4 4 0 0 0-4 4z" fill="#e5c558"/>
+     <path d="M18 35h28M18 44h18" stroke="#2b2b2b" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <div><h1>Date Notes</h1><p class="sub">Stick a date on the board. Click it to write.</p></div>
+   </div>
    <div class="add"><label class="sub" for="d" style="margin:0 0 0 8px">Date</label><input type="date" id="d"><button class="btn" id="addBtn">Add note</button></div>
   </header>
   <div class="quote"><p id="qt" aria-live="polite"></p><button id="qn">New quote</button></div>
