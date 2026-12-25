@@ -5,7 +5,7 @@
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Status](https://img.shields.io/badge/status-ready-brightgreen.svg)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)
-![Cloud Sync](https://img.shields.io/badge/Cloud%20Sync-GitHub%20Gist-black.svg)
+![Cloud Sync](https://img.shields.io/badge/Cloud%20Sync-Supabase-3ecf8e.svg)
 
 ---
 
@@ -23,11 +23,11 @@
   - **Board Task Badges**: Cards on the board show badges (e.g. ✓ 2/5 or ✓ Done) and checklist icons (☐, ☑).
   - **Filters**: Quickly filter notes with tasks or pending tasks.
   - **Toolbar actions**: One-click Checkbox, Tick Done, Bullet item, Numbered list, Timestamp (🕒), Note templates (Daily To-Do, Meeting, Shopping, Habits), Copy to clipboard, and Export to Markdown/Text.
-- ☁️ **Free Cloud Sync via GitHub Private Gist**
-  - Unlimited storage capacity backed by your own GitHub account (`ragulk07`).
-  - Auto-syncs encrypted notes when saving.
-  - Sync across devices: Phone, tablet, or work laptop can restore and pull the encrypted vault with your Gist ID.
-  - 100% Zero-knowledge: GitHub only receives encrypted ciphertext; plaintext notes cannot be read by anyone without your password.
+- ☁️ **Free Cloud Sync via Supabase**
+  - Zero-knowledge cloud storage backed by your own free Supabase project.
+  - Auto-pushes encrypted notes on save, and auto-pulls on unlock and tab focus.
+  - Sync across devices: Phone, tablet, or work laptop can restore and sync the encrypted vault with your Supabase URL, Anon Key, and Vault ID.
+  - 100% Zero-knowledge: Supabase only receives AES-GCM encrypted ciphertext; plaintext notes cannot be read by anyone without your password.
 - 📌 **Visual Sticky-Note Board**
   - Tactile corkboard feel with organic note tilts and 5 pastel color choices.
   - Pin important notes to keep them at the top.
@@ -49,26 +49,30 @@
 
 ---
 
-## ☁️ How to Setup Free Cloud Sync (GitHub Gist)
+## ☁️ How to Setup Free Cloud Sync (Supabase)
 
-1. **Create a GitHub Personal Access Token**:
-   - Go to [GitHub Settings &rarr; Developer Settings &rarr; Personal access tokens &rarr; Tokens (classic)](https://github.com/settings/tokens).
-   - Click **Generate new token (classic)**.
-   - Name it `Date Notes Sync`.
-   - Check only the **`gist`** scope checkbox.
-   - Click **Generate token** and copy the `ghp_...` string.
+1. **Create a Supabase Project & Table**:
+   - Create a free project at [supabase.com](https://supabase.com).
+   - Open **SQL Editor** in your Supabase dashboard and run:
+     ```sql
+     create table if not exists date_notes_vaults (
+       id text primary key,
+       vault jsonb not null,
+       updated_at timestamptz default now()
+     );
+     ```
+   - Go to **Project Settings → API** and copy your **Project URL** (`https://xxxx.supabase.co`) and **anon / public** key.
 
 2. **Connect in Date Notes**:
    - Open Date Notes and click **☁️ Cloud Sync** in the top bar.
-   - Paste your token into the **GitHub Personal Access Token** box.
-   - Leave **Gist ID** empty (it will automatically create a private Gist for you on first push).
-   - Click **Push to GitHub**.
+   - Paste your **Supabase Project URL**, **Supabase Anon Key**, and choose a **Vault ID** (e.g. `my-notes`).
+   - Click **Push to Supabase**.
 
 3. **Access on Another Device (Phone / Tablet)**:
    - Open the web app on your phone.
-   - On the lock screen, click **📥 Restore vault from GitHub Gist**.
-   - Enter your token and Gist ID, click **Pull from GitHub**.
-   - Enter your password to unlock all your notes anywhere!
+   - On the lock screen, click **📥 Restore vault from Supabase**.
+   - Enter the same **Project URL**, **Anon Key**, and **Vault ID**, then click **Pull from Supabase**.
+   - Enter your password to unlock! From then on, notes auto-push on save and auto-pull on unlock or when switching back to the tab.
 
 ---
 
@@ -102,7 +106,7 @@ xdg-open index.html
 | **Key Derivation** | PBKDF2 (`HMAC-SHA-256`) |
 | **Iterations** | 250,000 rounds |
 | **Salt & IV** | Cryptographically secure random values via Web Crypto API (`crypto.getRandomValues`) |
-| **Cloud Storage** | Private GitHub Gist (stores AES-GCM ciphertext only) |
+| **Cloud Storage** | Supabase `date_notes_vaults` table (stores AES-GCM ciphertext only) |
 | **Local Storage** | Encrypted vault in browser `localStorage` |
 
 > ⚠️ **Important**: Because encryption is zero-knowledge and runs entirely client-side, **forgotten passwords cannot be recovered**. 

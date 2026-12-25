@@ -156,7 +156,7 @@ display:flex;flex-direction:column;box-shadow:0 8px 14px -8px rgba(0,0,0,.35);tr
   <input type="password" id="pw2" placeholder="Repeat password" autocomplete="off" aria-label="Repeat password">
   <div class="lm" id="lmsg" role="alert"></div>
   <button class="btn" id="lgo"></button>
-  <button class="lk" id="lrestore" type="button">📥 Restore vault from GitHub Gist</button>
+  <button class="lk" id="lrestore" type="button">📥 Restore vault from Supabase</button>
   <button class="lk" id="lreset" type="button">Forgot password? Erase all notes</button>
  </div>
 </div>
@@ -172,7 +172,7 @@ display:flex;flex-direction:column;box-shadow:0 8px 14px -8px rgba(0,0,0,.35);tr
   <div class="tools">
    <input type="search" id="q" placeholder="Search notes, tasks, titles or tags" aria-label="Search notes">
    <div class="seg"><button id="vb" aria-pressed="true">Board</button><button id="vc" aria-pressed="false">Calendar</button></div>
-   <button class="chip" id="syncBtn" title="GitHub Gist Cloud Sync">☁️ Cloud Sync<span id="syncIndicator" class="sync-badge"></span></button>
+   <button class="chip" id="syncBtn" title="Supabase Cloud Sync">☁️ Cloud Sync<span id="syncIndicator" class="sync-badge"></span></button>
    <button class="chip" id="theme">Dark / light</button>
    <button class="chip" id="lockBtn">Lock</button>
   </div>
@@ -271,40 +271,42 @@ display:flex;flex-direction:column;box-shadow:0 8px 14px -8px rgba(0,0,0,.35);tr
  </section>
 </div>
 
-<!-- GitHub Gist Cloud Sync Modal -->
-<div class="modal" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="ghTitle">
+<!-- Supabase Cloud Sync Modal -->
+<div class="modal" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="sbTitle">
  <div class="lc" style="max-width:440px">
   <div style="display:flex;justify-content:space-between;align-items:center">
-   <h2 id="ghTitle" style="margin:0">GitHub Cloud Sync ☁️</h2>
-   <button id="ghClose" style="background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted);line-height:1;padding:0" aria-label="Close modal">&times;</button>
+   <h2 id="sbTitle" style="margin:0">Supabase Cloud Sync ☁️</h2>
+   <button id="sbClose" style="background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted);line-height:1;padding:0" aria-label="Close modal">&times;</button>
   </div>
-  <p style="margin:0;color:var(--muted);font-size:.88rem">Backup & sync your encrypted vault across devices using a private GitHub Gist.</p>
-  
-  <label class="sub" for="ghToken" style="font-weight:600;font-size:.85rem;color:var(--ink)">GitHub Personal Access Token (PAT):</label>
-  <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" spellcheck="false">
-  <p style="margin:-6px 0 2px;font-size:.78rem;color:var(--muted)">Generate a classic token on <a href="https://github.com/settings/tokens" target="_blank" rel="noopener" style="color:var(--accent)">GitHub Settings &rarr; Tokens</a> with <code>gist</code> permission.</p>
-  
-  <label class="sub" for="ghGistId" style="font-weight:600;font-size:.85rem;color:var(--ink)">Gist ID (optional):</label>
-  <input type="text" id="ghGistId" placeholder="Leave blank to create a new Gist" spellcheck="false">
-  
+  <p style="margin:0;color:var(--muted);font-size:.88rem">Backup &amp; sync your encrypted vault across devices using Supabase.</p>
+
+  <label class="sub" for="sbUrl" style="font-weight:600;font-size:.85rem;color:var(--ink)">Supabase Project URL:</label>
+  <input type="text" id="sbUrl" placeholder="https://xxxxxxxxxxxx.supabase.co" autocomplete="off" spellcheck="false">
+
+  <label class="sub" for="sbKey" style="font-weight:600;font-size:.85rem;color:var(--ink)">Supabase Anon Key:</label>
+  <input type="password" id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." autocomplete="off" spellcheck="false">
+
+  <label class="sub" for="sbVaultId" style="font-weight:600;font-size:.85rem;color:var(--ink)">Vault ID (same on all devices):</label>
+  <input type="text" id="sbVaultId" placeholder="e.g. my-notes" autocomplete="off" spellcheck="false">
+
   <label style="display:flex;align-items:center;gap:8px;font-size:.88rem;cursor:pointer">
-   <input type="checkbox" id="ghAuto" checked style="width:auto"> Auto-sync when saving notes
+   <input type="checkbox" id="sbAuto" checked style="width:auto"> Auto-sync on save, unlock &amp; tab focus
   </label>
-  
-  <div class="lm" id="ghMsg" role="alert"></div>
-  
+
+  <div class="lm" id="sbMsg" role="alert"></div>
+
   <div style="display:flex;gap:8px">
-   <button class="btn" id="ghPush" style="flex:1">Push to GitHub</button>
-   <button class="btn" id="ghPull" style="flex:1;background:var(--muted)">Pull from GitHub</button>
+   <button class="btn" id="sbPush" style="flex:1">Push to Supabase</button>
+   <button class="btn" id="sbPull" style="flex:1;background:var(--muted)">Pull from Supabase</button>
   </div>
-  
+
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px">
-   <span id="ghStatus" style="font-size:.8rem;color:var(--muted)"></span>
-   <button class="lk" id="ghClear" style="color:#c0392b">Disconnect</button>
+   <span id="sbStatus" style="font-size:.8rem;color:var(--muted)"></span>
+   <button class="lk" id="sbClear" style="color:#c0392b">Disconnect</button>
   </div>
-  
+
   <p style="font-size:.75rem;color:var(--muted);margin:8px 0 0;line-height:1.35;border-top:1px solid var(--line);padding-top:8px">
-   🔒 <b>Zero-Knowledge Security:</b> Notes are encrypted with your password <i>before</i> uploading. GitHub stores only encrypted ciphertext.
+   🔒 <b>Zero-Knowledge Security:</b> Notes are encrypted with your password <i>before</i> uploading. Supabase stores only encrypted ciphertext.
   </p>
  </div>
 </div>
@@ -313,7 +315,7 @@ display:flex;flex-direction:column;box-shadow:0 8px 14px -8px rgba(0,0,0,.35);tr
 
 <script>
 const KEY="date-notes-v1";let notes=[],cur=null,q="",tag="",cm=new Date();cm.setDate(1);
-const VK="date-notes-vault";const GK="date-notes-gist-cfg";
+const VK="date-notes-vault";const SK="date-notes-supabase-cfg";
 let ck=null,salt=null,chain=Promise.resolve();
 let filterMode="all";
 let activeBlock=null; // currently focused block in notion editor
@@ -326,7 +328,7 @@ async function derive(pw,sl){const k=await crypto.subtle.importKey("raw",new Tex
 
 async function enc(){if(!ck)return;const iv=crypto.getRandomValues(new Uint8Array(12));
  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},ck,new TextEncoder().encode(JSON.stringify(notes)));
- try{localStorage.setItem(VK,JSON.stringify({s:b64(salt),i:b64(iv),d:b64(ct)}))}catch(e){}}
+ try{localStorage.setItem(VK,JSON.stringify({s:b64(salt),i:b64(iv),d:b64(ct),t:Date.now()}))}catch(e){}}
 
 const save=()=>{chain=chain.then(enc).then(triggerAutoSync)};
 let saveDebounceTimer=null;
@@ -1005,137 +1007,193 @@ async function go(){
    notes=JSON.parse(new TextDecoder().decode(pt));ck=k}
  }catch(e){ck=null;m.textContent="Wrong password. Try again.";return}
  notes.forEach(normalize);$("pw").value=$("pw2").value="";
- $("lock").style.display="none";$("app").hidden=false;render();resetIdle();initGistUI()}
+ $("lock").style.display="none";$("app").hidden=false;render();resetIdle();initSupabaseUI();autoPullIfConfigured()}
 
 $("lgo").onclick=go;
 [$("pw"),$("pw2")].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")go()}));
 $("lockBtn").onclick=lock;
-$("lreset").onclick=()=>{if(confirm("This permanently erases all notes on this device. Continue?")){try{localStorage.removeItem(VK);localStorage.removeItem(KEY);localStorage.removeItem(GK)}catch(e){}vault=null;setupUI();$("lmsg").textContent=""}};
+$("lreset").onclick=()=>{if(confirm("This permanently erases all notes on this device. Continue?")){try{localStorage.removeItem(VK);localStorage.removeItem(KEY);localStorage.removeItem(SK)}catch(e){}vault=null;setupUI();$("lmsg").textContent=""}};
 ["keydown","pointerdown"].forEach(ev=>document.addEventListener(ev,resetIdle));
 
-/* --- GitHub Gist Cloud Sync --- */
-const getGistConfig=()=>{try{return JSON.parse(localStorage.getItem(GK))||{}}catch(e){return{}}};
-const saveGistConfig=c=>{try{localStorage.setItem(GK,JSON.stringify(c))}catch(e){}};
+/* --- Supabase Cloud Sync --- */
+const SB_TABLE="date_notes_vaults";
+const getSbConfig=()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}};
+const saveSbConfig=c=>{try{localStorage.setItem(SK,JSON.stringify(c))}catch(e){}};
+const normSbUrl=u=>(u||"").trim().replace(/\/+$/,"");
 
-function updateGistStatus(c){
- const s=$("ghStatus"),ind=$("syncIndicator");
- if(c&&c.token){
+function updateSbStatus(c,err){
+ const s=$("sbStatus"),ind=$("syncIndicator");
+ if(c&&c.url&&c.key&&c.vaultId){
   const t=c.lastSync?new Date(c.lastSync).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"Never";
-  s.textContent=`Connected · Last sync: ${t}`;
-  if(ind)ind.textContent="✓";
+  s.textContent=err?`Sync error · ${err}`:`Connected · Last sync: ${t}`;
+  if(ind)ind.textContent=err?"!":"✓";
  }else{
   s.textContent="Not connected";
   if(ind)ind.textContent="";
  }
 }
 
-function initGistUI(){
- const c=getGistConfig();
- $("ghToken").value=c.token||"";
- $("ghGistId").value=c.gistId||"";
- $("ghAuto").checked=c.autoSync!==false;
- updateGistStatus(c);
+function initSupabaseUI(){
+ const c=getSbConfig();
+ $("sbUrl").value=c.url||"";
+ $("sbKey").value=c.key||"";
+ $("sbVaultId").value=c.vaultId||"";
+ $("sbAuto").checked=c.autoSync!==false;
+ updateSbStatus(c);
 }
 
-async function gistRequest(m,p,b,tok){
- const res=await fetch(`https://api.github.com${p}`,{
-  method:m,
-  headers:{"Accept":"application/vnd.github+json","Authorization":`Bearer ${tok.trim()}`,"Content-Type":"application/json"},
-  body:b?JSON.stringify(b):undefined
+async function supabaseRequest(url,key,method,path,body,extraHeaders={}){
+ const k=key.trim();
+ const headers={"apikey":k,"Content-Type":"application/json",...extraHeaders};
+ if(!k.startsWith("sb_"))headers["Authorization"]=`Bearer ${k}`;
+ const res=await fetch(`${normSbUrl(url)}/rest/v1${path}`,{
+  method,
+  headers,
+  body:body!==undefined?JSON.stringify(body):undefined
  });
  if(!res.ok){
   const e=await res.json().catch(()=>({}));
-  throw new Error(e.message||`HTTP error ${res.status}`);
+  throw new Error(e.message||e.error_description||`HTTP error ${res.status}`);
  }
- return res.json();
+ const text=await res.text();
+ return text?JSON.parse(text):null;
 }
 
-async function gistPush(silent=false){
- const c=getGistConfig();
- const tok=$("ghToken").value.trim()||c.token;
- let gid=$("ghGistId").value.trim()||c.gistId;
- const msg=$("ghMsg");
- if(!tok){if(!silent)msg.textContent="Please enter your GitHub Personal Access Token.";return}
+async function sbPush(silent=false){
+ const c=getSbConfig();
+ const url=normSbUrl($("sbUrl").value)||normSbUrl(c.url);
+ const key=$("sbKey").value.trim()||c.key;
+ const vid=$("sbVaultId").value.trim()||c.vaultId;
+ const msg=$("sbMsg");
+ if(!url||!key||!vid){
+  if(!silent)msg.textContent="Please enter Supabase URL, Anon Key, and Vault ID.";
+  return;
+ }
  const rawVault=localStorage.getItem(VK);
  if(!rawVault){if(!silent)msg.textContent="Vault is empty or not created yet.";return}
- if(!silent)msg.textContent="Syncing to GitHub...";
+ let parsedVault;
+ try{parsedVault=JSON.parse(rawVault)}catch(e){if(!silent)msg.textContent="Invalid local vault.";return}
+ if(!silent)msg.textContent="Syncing to Supabase...";
  try{
-  let res;
-  if(gid){
-   res=await gistRequest("PATCH",`/gists/${gid}`,{files:{"date-notes-vault.json":{content:rawVault}}},tok);
-  }else{
-   res=await gistRequest("POST","/gists",{description:"Date Notes Encrypted Vault",public:false,files:{"date-notes-vault.json":{content:rawVault}}},tok);
-   gid=res.id;$("ghGistId").value=gid;
-  }
-  const u={token:tok,gistId:gid,autoSync:$("ghAuto").checked,lastSync:Date.now()};
-  saveGistConfig(u);updateGistStatus(u);
-  if(!silent)msg.textContent="✓ Vault pushed to private Gist successfully!";
+  await supabaseRequest(
+   url,key,"POST",
+   `/${SB_TABLE}?on_conflict=id`,
+   {id:vid,vault:parsedVault,updated_at:new Date().toISOString()},
+   {"Prefer":"resolution=merge-duplicates,return=minimal"}
+  );
+  const u={url,key,vaultId:vid,autoSync:$("sbAuto").checked,lastSync:Date.now()};
+  saveSbConfig(u);updateSbStatus(u);
+  if(!silent)msg.textContent="✓ Vault pushed to Supabase successfully!";
  }catch(e){
+  updateSbStatus({url,key,vaultId:vid,autoSync:$("sbAuto").checked,lastSync:c.lastSync},e.message);
   if(!silent)msg.textContent="Sync failed: "+e.message;
+  else showToast("⚠ Cloud push failed: "+e.message);
  }
 }
 
-async function gistPull(){
- const c=getGistConfig();
- const tok=$("ghToken").value.trim()||c.token;
- const gid=$("ghGistId").value.trim()||c.gistId;
- const msg=$("ghMsg");
- if(!tok){msg.textContent="Please enter your GitHub Personal Access Token.";return}
- if(!gid){msg.textContent="Please enter your Gist ID to pull from.";return}
- msg.textContent="Downloading vault from GitHub...";
+async function sbPull(silent=false){
+ const c=getSbConfig();
+ const url=normSbUrl($("sbUrl").value)||normSbUrl(c.url);
+ const key=$("sbKey").value.trim()||c.key;
+ const vid=$("sbVaultId").value.trim()||c.vaultId;
+ const msg=$("sbMsg");
+ if(!url||!key||!vid){
+  if(!silent)msg.textContent="Please enter Supabase URL, Anon Key, and Vault ID.";
+  return;
+ }
+ if(!silent)msg.textContent="Downloading vault from Supabase...";
  try{
-  const res=await gistRequest("GET",`/gists/${gid}`,null,tok);
-  const file=res.files&&res.files["date-notes-vault.json"];
-  if(!file||!file.content)throw new Error("Gist does not contain 'date-notes-vault.json'");
-  const v=JSON.parse(file.content);
-  if(!v.s||!v.i||!v.d)throw new Error("Invalid encrypted vault format");
-  localStorage.setItem(VK,file.content);
-  const u={token:tok,gistId:gid,autoSync:$("ghAuto").checked,lastSync:Date.now()};
-  saveGistConfig(u);updateGistStatus(u);
+  const rows=await supabaseRequest(
+   url,key,"GET",
+   `/${SB_TABLE}?id=eq.${encodeURIComponent(vid)}&select=vault,updated_at`
+  );
+  if(!rows||!rows.length){
+   if(!silent)msg.textContent="No vault found for that Vault ID yet. Click Push to create it.";
+   return;
+  }
+  const v=rows[0].vault;
+  if(!v||!v.s||!v.i||!v.d)throw new Error("Invalid encrypted vault format");
+  const localVault=readVault();
+  if(silent&&localVault&&localVault.t&&v.t&&v.t<=localVault.t){
+   const u={url,key,vaultId:vid,autoSync:$("sbAuto").checked,lastSync:Date.now()};
+   saveSbConfig(u);updateSbStatus(u);
+   return;
+  }
+  const u={url,key,vaultId:vid,autoSync:$("sbAuto").checked,lastSync:Date.now()};
+  saveSbConfig(u);updateSbStatus(u);
   if(!ck){
+   localStorage.setItem(VK,JSON.stringify(v));
    vault=readVault();setupUI();
    msg.textContent="✓ Vault restored! Enter password on lock screen.";
    setTimeout(()=>{closeSyncModal();$("pw").focus()},1200);
    return;
   }
   try{
-   salt=unb(v.s);
    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(v.i)},ck,unb(v.d));
+   localStorage.setItem(VK,JSON.stringify(v));
+   salt=unb(v.s);
    notes=JSON.parse(new TextDecoder().decode(pt));notes.forEach(normalize);
-   render();msg.textContent="✓ Notes successfully updated from GitHub!";
+   render();
+   if(cur){
+    const updated=notes.find(n=>n.id===cur.id);
+    if(updated){
+     cur=updated;
+     if($("detail").classList.contains("open"))open(cur.id);
+    }else if($("detail").classList.contains("open")){
+     $("back").click();
+    }
+   }
+   if(!silent)msg.textContent="✓ Notes successfully updated from Supabase!";
+   else showToast("☁️ Synced latest notes from Supabase");
   }catch(e){
-   msg.textContent="✓ Vault updated! Different password detected; please lock & re-unlock.";
+   if(!silent){
+    localStorage.setItem(VK,JSON.stringify(v));
+    msg.textContent="✓ Vault downloaded! Different password/salt detected; please lock & re-unlock.";
+   }else{
+    showToast("⚠ Remote vault changed; lock & unlock to sync.");
+   }
   }
  }catch(e){
-  msg.textContent="Pull failed: "+e.message;
+  updateSbStatus({url,key,vaultId:vid,autoSync:$("sbAuto").checked,lastSync:c.lastSync},e.message);
+  if(!silent)msg.textContent="Pull failed: "+e.message;
  }
 }
 
 let autoSyncTimeout=null;
 function triggerAutoSync(){
- const c=getGistConfig();
- if(!c.token||c.autoSync===false)return;
+ const c=getSbConfig();
+ if(!c.url||!c.key||!c.vaultId||c.autoSync===false)return;
  clearTimeout(autoSyncTimeout);
- autoSyncTimeout=setTimeout(()=>gistPush(true),2000);
+ autoSyncTimeout=setTimeout(()=>sbPush(true),1200);
 }
 
-function openSyncModal(){$("ghMsg").textContent="";initGistUI();$("syncModal").classList.add("open")}
+function autoPullIfConfigured(){
+ const c=getSbConfig();
+ if(!ck||!c.url||!c.key||!c.vaultId||c.autoSync===false||saveDebounceTimer)return;
+ sbPull(true);
+}
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="visible")autoPullIfConfigured();
+});
+
+function openSyncModal(){$("sbMsg").textContent="";initSupabaseUI();$("syncModal").classList.add("open")}
 function closeSyncModal(){$("syncModal").classList.remove("open")}
 
 $("syncBtn").onclick=openSyncModal;
-$("ghClose").onclick=closeSyncModal;
+$("sbClose").onclick=closeSyncModal;
 $("lrestore").onclick=openSyncModal;
-$("ghPush").onclick=()=>gistPush(false);
-$("ghPull").onclick=()=>gistPull();
-$("ghClear").onclick=()=>{
- if(confirm("Disconnect GitHub Sync on this device? (Your Gist will remain on GitHub)")){
-  try{localStorage.removeItem(GK)}catch(e){}
-  initGistUI();$("ghMsg").textContent="Disconnected.";
+$("sbPush").onclick=()=>sbPush(false);
+$("sbPull").onclick=()=>sbPull(false);
+$("sbClear").onclick=()=>{
+ if(confirm("Disconnect Supabase Sync on this device? (Your data will remain in Supabase)")){
+  try{localStorage.removeItem(SK)}catch(e){}
+  initSupabaseUI();$("sbMsg").textContent="Disconnected.";
  }
 };
 
 setupUI();
-initGistUI();
+initSupabaseUI();
 </script>
 </body>
 </html>
