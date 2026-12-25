@@ -145,6 +145,62 @@ display:flex;flex-direction:column;box-shadow:0 8px 14px -8px rgba(0,0,0,.35);tr
 /* Toast feedback */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(50px);background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.22);padding:9px 20px;border-radius:99px;font-size:.88rem;font-weight:600;z-index:99;opacity:0;transition:transform .2s ease, opacity .2s ease;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* --- Mobile Responsive Styles --- */
+@media (max-width:640px){
+ body{overflow-x:hidden}
+ .wrap{padding:16px 14px 48px}
+ header{gap:12px;margin-bottom:16px}
+ h1{font-size:2.05rem}
+ .sub{font-size:.88rem}
+ .add{width:100%;justify-content:space-between;padding:5px 6px}
+ .add input[type=date]{flex:1;min-width:0;font-size:16px;padding:6px 4px}
+ .add .btn{flex-shrink:0;padding:8px 14px;font-size:.92rem}
+ .quote{padding:12px 14px;gap:10px;margin-bottom:12px}
+ .quote p{font-size:1.3rem;line-height:1.25}
+ .quote button{padding:6px 10px;font-size:.84rem;white-space:nowrap}
+ .banner{padding:9px 12px;font-size:.9rem;margin-bottom:12px}
+ .tools{gap:8px;margin-bottom:12px}
+ .tools input[type=search]{flex:1 1 100%;min-width:0;width:100%;font-size:16px;padding:9px 12px}
+ .seg{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr}
+ .seg button{padding:8px 10px;font-size:.92rem}
+ #syncBtn,#theme,#lockBtn{flex:1 1 auto;justify-content:center;padding:7px 10px;font-size:.82rem;white-space:nowrap}
+ .chips{gap:6px;margin-bottom:14px}
+ .chip{padding:6px 12px;font-size:.84rem}
+ .board{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 2px}
+ .note{padding:13px;border-radius:3px 3px 3px 16px}
+ .note .day{font-size:2.4rem}
+ .note .mon{font-size:1.1rem}
+ .badges{top:8px;right:8px;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
+ .badge{font-size:.68rem;padding:1px 6px}
+ .badge.task-badge{font-size:.66rem}
+ .ntitle{font-size:.86rem;line-height:1.25}
+ .note .prev{font-size:.78rem;-webkit-line-clamp:2;line-height:1.3}
+ .tg{font-size:.7rem;margin-top:3px}
+ .empty{padding:40px 14px;font-size:.92rem}
+ .cal{padding:12px 10px}
+ .calhead h2{font-size:1.55rem}
+ .cd{min-height:40px;padding:6px 0;font-size:.9rem}
+ .sheet{padding:18px 14px;border-radius:6px 6px 6px 20px;min-height:68vh}
+ .sheet h2{font-size:2.1rem}
+ .fields{gap:8px}
+ .fields input{min-width:0;flex:1 1 100%;font-size:16px}
+ .pinb{width:100%;text-align:center;padding:9px 12px}
+ .notion-toolbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px}
+ .notion-toolbar::-webkit-scrollbar{display:none}
+ .n-tool{white-space:nowrap;flex-shrink:0;padding:6px 10px}
+ .n-tool-sep{flex-shrink:0}
+ .n-content{font-size:1.02rem}
+ .n-block[data-type="h1"] .n-content{font-size:1.55rem}
+ .n-block[data-type="h2"] .n-content{font-size:1.3rem}
+ .n-block[data-type="h3"] .n-content{font-size:1.12rem}
+ .n-slash-menu{max-width:calc(100vw - 32px)}
+ .lc{padding:20px 16px}
+ .lc input[type=text],.lc input[type=password]{font-size:16px}
+}
+@media (max-width:340px){
+ .board{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
