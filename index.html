@@ -1095,7 +1095,7 @@ async function go(){
 $("lgo").onclick=go;
 [$("pw"),$("pw2")].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")go()}));
 $("lockBtn").onclick=lock;
-$("lreset").onclick=()=>{const w=prompt("Enter the secret word to erase all notes:");if(w===null)return;if(w.trim()!=="ZENITSU"){$("lmsg").textContent="Wrong secret word. Notes were not erased.";return}if(confirm("This permanently erases all notes on this device. Continue?")){try{localStorage.removeItem(VK);localStorage.removeItem(KEY);localStorage.removeItem(SK)}catch(e){}vault=null;setupUI();$("lmsg").textContent=""}};
+$("lreset").onclick=()=>{const w=prompt("Code for new password generation");if(w===null)return;const code=w.trim();if(code==="TOMIOKO"){vault=null;setupUI();$("pw").value=$("pw2").value="";$("lmsg").textContent="";$("pw").focus();return}if(code==="ZENITSU"){if(confirm("This permanently erases all notes on this device. Continue?")){try{localStorage.removeItem(VK);localStorage.removeItem(KEY);localStorage.removeItem(SK)}catch(e){}vault=null;setupUI();$("lmsg").textContent=""}return}$("lmsg").textContent="Invalid Secret Key"};
 ["keydown","pointerdown"].forEach(ev=>document.addEventListener(ev,resetIdle));
 
 /* --- Supabase Cloud Sync --- */
