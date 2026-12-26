@@ -229,7 +229,6 @@ display:flex;flex-direction:column;box-shadow:0 8px 14px -8px rgba(0,0,0,.35);tr
   <input type="password" id="pw2" placeholder="Repeat password" autocomplete="off" aria-label="Repeat password">
   <div class="lm" id="lmsg" role="alert"></div>
   <button class="btn" id="lgo"></button>
-  <button class="lk" id="lrestore" type="button">📥 Restore vault from Supabase</button>
   <button class="lk" id="lreset" type="button">Forgot password? Erase all notes</button>
  </div>
 </div>
@@ -1265,7 +1264,6 @@ function closeSyncModal(){$("syncModal").classList.remove("open")}
 
 $("syncBtn").onclick=openSyncModal;
 $("sbClose").onclick=closeSyncModal;
-$("lrestore").onclick=openSyncModal;
 $("sbPush").onclick=()=>sbPush(false);
 $("sbPull").onclick=()=>sbPull(false);
 $("sbClear").onclick=()=>{
